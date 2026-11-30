@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: toolgate
+      POSTGRES_PASSWORD: toolgate
+      POSTGRES_DB: toolgate
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U toolgate"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    command: ["python", "-m", "toolgate"]
+    environment: &service_env
+      TOOLGATE_DATABASE_URL: postgresql://toolgate:toolgate@postgres:5432/toolgate
+      TOOLGATE_REDIS_URL: redis://redis:6379/0
+      TOOLGATE_CREDENTIAL_KEY: ${TOOLGATE_CREDENTIAL_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+      TOOLGATE_WEBHOOK_SECRET: ${TOOLGATE_WEBHOOK_SECRET:-dev-webhook-secret}
+      TOOLGATE_LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/healthz').status==200 else 1)\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    build: .
+    command: ["python", "-m", "toolgate.worker"]
+    environment:
+      <<: *service_env
+      TOOLGATE_MIGRATE_ON_BOOT: "0"
+    depends_on:
+      api: {condition: service_healthy}
+    deploy:
+      replicas: 2
+
+  dispatcher:
+    build: .
+    command: ["python", "-m", "toolgate.dispatcher"]
+    environment:
+      <<: *service_env
+      TOOLGATE_MIGRATE_ON_BOOT: "0"
+    depends_on:
+      api: {condition: service_healthy}
+
+  fake-provider:
+    build: .
+    command: ["python", "-m", "uvicorn", "bench.fake_provider.app:app", "--host", "0.0.0.0", "--port", "9099"]
+    ports:
+      - "9099:9099"
+
+volumes:
+  pgdata:

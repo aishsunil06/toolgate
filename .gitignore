@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.superpowers/
+.env
+*.log
+
+# Internal planning notes, not part of the published repository
+docs/superpowers/
+GIT_COMMANDS.md

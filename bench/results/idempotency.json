@@ -1,0 +1,203 @@
+{
+  "operations": 100,
+  "client_retries": 3,
+  "scenarios": {
+    "no_key_healthy_upstream": {
+      "runs": [
+        {
+          "executions_created": 300,
+          "states": {
+            "succeeded": 300
+          },
+          "side_effects_total": 300,
+          "operations": 100,
+          "duplicate_side_effects": 200,
+          "duplicate_rate": 0.6666666666666666
+        },
+        {
+          "executions_created": 300,
+          "states": {
+            "succeeded": 300
+          },
+          "side_effects_total": 300,
+          "operations": 100,
+          "duplicate_side_effects": 200,
+          "duplicate_rate": 0.6666666666666666
+        },
+        {
+          "executions_created": 300,
+          "states": {
+            "succeeded": 300
+          },
+          "side_effects_total": 300,
+          "operations": 100,
+          "duplicate_side_effects": 200,
+          "duplicate_rate": 0.6666666666666666
+        }
+      ],
+      "duplicate_rate": {
+        "n": 3,
+        "min": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "p95": 0.6666666666666666,
+        "p99": 0.6666666666666666,
+        "max": 0.6666666666666666,
+        "mean": 0.6666666666666666,
+        "stdev": 0.0
+      },
+      "side_effects_total": {
+        "n": 3,
+        "min": 300.0,
+        "median": 300.0,
+        "p95": 300.0,
+        "p99": 300.0,
+        "max": 300.0,
+        "mean": 300.0,
+        "stdev": 0.0
+      },
+      "executions_created": {
+        "n": 3,
+        "min": 300.0,
+        "median": 300.0,
+        "p95": 300.0,
+        "p99": 300.0,
+        "max": 300.0,
+        "mean": 300.0,
+        "stdev": 0.0
+      }
+    },
+    "with_key_healthy_upstream": {
+      "runs": [
+        {
+          "executions_created": 100,
+          "states": {
+            "succeeded": 100
+          },
+          "side_effects_total": 100,
+          "operations": 100,
+          "duplicate_side_effects": 0,
+          "duplicate_rate": 0.0
+        },
+        {
+          "executions_created": 100,
+          "states": {
+            "succeeded": 100
+          },
+          "side_effects_total": 100,
+          "operations": 100,
+          "duplicate_side_effects": 0,
+          "duplicate_rate": 0.0
+        },
+        {
+          "executions_created": 100,
+          "states": {
+            "succeeded": 100
+          },
+          "side_effects_total": 100,
+          "operations": 100,
+          "duplicate_side_effects": 0,
+          "duplicate_rate": 0.0
+        }
+      ],
+      "duplicate_rate": {
+        "n": 3,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "stdev": 0.0
+      },
+      "side_effects_total": {
+        "n": 3,
+        "min": 100.0,
+        "median": 100.0,
+        "p95": 100.0,
+        "p99": 100.0,
+        "max": 100.0,
+        "mean": 100.0,
+        "stdev": 0.0
+      },
+      "executions_created": {
+        "n": 3,
+        "min": 100.0,
+        "median": 100.0,
+        "p95": 100.0,
+        "p99": 100.0,
+        "max": 100.0,
+        "mean": 100.0,
+        "stdev": 0.0
+      }
+    },
+    "with_key_flaky_upstream": {
+      "runs": [
+        {
+          "executions_created": 100,
+          "states": {
+            "dead_letter": 4,
+            "succeeded": 96
+          },
+          "side_effects_total": 188,
+          "operations": 100,
+          "duplicate_side_effects": 88,
+          "duplicate_rate": 0.46808510638297873
+        },
+        {
+          "executions_created": 100,
+          "states": {
+            "dead_letter": 3,
+            "succeeded": 97
+          },
+          "side_effects_total": 201,
+          "operations": 100,
+          "duplicate_side_effects": 101,
+          "duplicate_rate": 0.5024875621890548
+        },
+        {
+          "executions_created": 100,
+          "states": {
+            "dead_letter": 3,
+            "succeeded": 97
+          },
+          "side_effects_total": 178,
+          "operations": 100,
+          "duplicate_side_effects": 78,
+          "duplicate_rate": 0.43820224719101125
+        }
+      ],
+      "duplicate_rate": {
+        "n": 3,
+        "min": 0.43820224719101125,
+        "median": 0.46808510638297873,
+        "p95": 0.5024875621890548,
+        "p99": 0.5024875621890548,
+        "max": 0.5024875621890548,
+        "mean": 0.46959163858768155,
+        "stdev": 0.03216912589055343
+      },
+      "side_effects_total": {
+        "n": 3,
+        "min": 178.0,
+        "median": 188.0,
+        "p95": 201.0,
+        "p99": 201.0,
+        "max": 201.0,
+        "mean": 189.0,
+        "stdev": 11.532562594670797
+      },
+      "executions_created": {
+        "n": 3,
+        "min": 100.0,
+        "median": 100.0,
+        "p95": 100.0,
+        "p99": 100.0,
+        "max": 100.0,
+        "mean": 100.0,
+        "stdev": 0.0
+      }
+    }
+  },
+  "_reps": 3,
+  "_elapsed_seconds": 191.1338128000025
+}

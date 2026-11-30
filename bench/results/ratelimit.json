@@ -1,0 +1,176 @@
+{
+  "upstream_rate_per_sec": 20.0,
+  "jobs": 200,
+  "scenarios": {
+    "limiter_on": {
+      "runs": [
+        {
+          "elapsed_seconds": 15.423100100000738,
+          "succeeded": 200,
+          "dead_letter": 0,
+          "rejections_429": 2,
+          "total_attempts": 202,
+          "wasted_attempt_rate": 0.009900990099009901,
+          "goodput_per_sec": 12.96756156046672,
+          "upstream_requests": 202
+        },
+        {
+          "elapsed_seconds": 15.298091199998453,
+          "succeeded": 200,
+          "dead_letter": 0,
+          "rejections_429": 2,
+          "total_attempts": 202,
+          "wasted_attempt_rate": 0.009900990099009901,
+          "goodput_per_sec": 13.073526454072926,
+          "upstream_requests": 202
+        },
+        {
+          "elapsed_seconds": 15.512523299999884,
+          "succeeded": 200,
+          "dead_letter": 0,
+          "rejections_429": 2,
+          "total_attempts": 202,
+          "wasted_attempt_rate": 0.009900990099009901,
+          "goodput_per_sec": 12.892808999036378,
+          "upstream_requests": 202
+        }
+      ],
+      "rejections_429": {
+        "n": 3,
+        "min": 2.0,
+        "median": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "max": 2.0,
+        "mean": 2.0,
+        "stdev": 0.0
+      },
+      "wasted_attempt_rate": {
+        "n": 3,
+        "min": 0.009900990099009901,
+        "median": 0.009900990099009901,
+        "p95": 0.009900990099009901,
+        "p99": 0.009900990099009901,
+        "max": 0.009900990099009901,
+        "mean": 0.009900990099009901,
+        "stdev": 0.0
+      },
+      "goodput_per_sec": {
+        "n": 3,
+        "min": 12.892808999036378,
+        "median": 12.96756156046672,
+        "p95": 13.073526454072926,
+        "p99": 13.073526454072926,
+        "max": 13.073526454072926,
+        "mean": 12.977965671192008,
+        "stdev": 0.09080684874341674
+      },
+      "total_attempts": {
+        "n": 3,
+        "min": 202.0,
+        "median": 202.0,
+        "p95": 202.0,
+        "p99": 202.0,
+        "max": 202.0,
+        "mean": 202.0,
+        "stdev": 0.0
+      },
+      "dead_letter": {
+        "n": 3,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "stdev": 0.0
+      }
+    },
+    "limiter_off": {
+      "runs": [
+        {
+          "elapsed_seconds": 11.884310899997217,
+          "succeeded": 150,
+          "dead_letter": 50,
+          "rejections_429": 508,
+          "total_attempts": 658,
+          "wasted_attempt_rate": 0.7720364741641338,
+          "goodput_per_sec": 12.621682591628861,
+          "upstream_requests": 658
+        },
+        {
+          "elapsed_seconds": 11.522847399999591,
+          "succeeded": 122,
+          "dead_letter": 78,
+          "rejections_429": 575,
+          "total_attempts": 697,
+          "wasted_attempt_rate": 0.8249641319942611,
+          "goodput_per_sec": 10.587660824181732,
+          "upstream_requests": 697
+        },
+        {
+          "elapsed_seconds": 10.562353799999983,
+          "succeeded": 125,
+          "dead_letter": 75,
+          "rejections_429": 566,
+          "total_attempts": 691,
+          "wasted_attempt_rate": 0.8191027496382055,
+          "goodput_per_sec": 11.834483332682929,
+          "upstream_requests": 691
+        }
+      ],
+      "rejections_429": {
+        "n": 3,
+        "min": 508.0,
+        "median": 566.0,
+        "p95": 575.0,
+        "p99": 575.0,
+        "max": 575.0,
+        "mean": 549.6666666666666,
+        "stdev": 36.363901514184825
+      },
+      "wasted_attempt_rate": {
+        "n": 3,
+        "min": 0.7720364741641338,
+        "median": 0.8191027496382055,
+        "p95": 0.8249641319942611,
+        "p99": 0.8249641319942611,
+        "max": 0.8249641319942611,
+        "mean": 0.8053677852655334,
+        "stdev": 0.029014154745308142
+      },
+      "goodput_per_sec": {
+        "n": 3,
+        "min": 10.587660824181732,
+        "median": 11.834483332682929,
+        "p95": 12.621682591628861,
+        "p99": 12.621682591628861,
+        "max": 12.621682591628861,
+        "mean": 11.681275582831175,
+        "stdev": 1.025629367058668
+      },
+      "total_attempts": {
+        "n": 3,
+        "min": 658.0,
+        "median": 691.0,
+        "p95": 697.0,
+        "p99": 697.0,
+        "max": 697.0,
+        "mean": 682.0,
+        "stdev": 21.0
+      },
+      "dead_letter": {
+        "n": 3,
+        "min": 50.0,
+        "median": 75.0,
+        "p95": 78.0,
+        "p99": 78.0,
+        "max": 78.0,
+        "mean": 67.66666666666667,
+        "stdev": 15.37313674346694
+      }
+    }
+  },
+  "_reps": 3,
+  "_elapsed_seconds": 104.58813759999975
+}
